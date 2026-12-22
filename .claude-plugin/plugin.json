@@ -1,8 +1,25 @@
 {
   "name": "slashnote",
-  "description": "SlashNote developer companion — quick capture, task loops, standups via sticky notes",
+  "description": "Capture notes, manage a checklist and track progress in an approved SlashNote session.",
   "author": {
     "name": "SlashNote"
   },
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "userConfig": {
+    "profile": {
+      "type": "string",
+      "title": "SlashNote tools",
+      "description": "Choose the tools to show. Approve access separately in SlashNote.",
+      "options": [
+        "create",
+        "plan",
+        "review",
+        "tasks",
+        "editor",
+        "windows"
+      ],
+      "default": "plan"
+    }
+  },
+  "version": "2.0.0-beta.1"
 }

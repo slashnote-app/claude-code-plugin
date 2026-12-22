@@ -1,6 +1,11 @@
 {
   "slashnote": {
-    "type": "http",
-    "url": "http://localhost:51423/mcp"
+    "type": "stdio",
+    "command": "/Applications/SlashNote.app/Contents/MacOS/slashnote-cli",
+    "args": [
+      "mcp",
+      "--profile",
+      "${user_config.profile}"
+    ]
   }
 }
