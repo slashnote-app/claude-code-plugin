@@ -65,6 +65,6 @@ Only use the launcher with a trusted session and project. A descendant of the la
 
 ## Offline checks
 
-Run `/usr/bin/python3 -B tests/test_hooks.py` and `claude plugin validate .` on a clean package. The matching macOS repository has the native TLS integration fixture under Tools/NoteAudit. Do not use a personal library for tests.
+Run `/usr/bin/python3 -B tests/test_hooks.py` and `claude plugin validate .` on a clean package. On macOS, run `/usr/bin/python3 -B tests/validate_package.py "$(command -v claude)"` to validate the Git index and rehearse install and uninstall in an offline temporary profile. The matching macOS repository has the native TLS integration fixture under Tools/NoteAudit. Do not use a personal library for tests.
 
 [SlashNote](https://slashnote.app) · [Claude Code plugin settings](https://code.claude.com/docs/en/plugins/manifest-reference) · [Claude Code hook events](https://code.claude.com/docs/en/hooks)
