@@ -1,10 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "slashnote-app-claude-code-plugin",
-  "description": "SlashNote developer companion — quick capture, task loops, standups via sticky notes",
-  "homepage": "https://slashnote.app",
-  "category": "productivity",
-  "keywords": ["notes", "sticky-notes", "task-loop", "standup", "capture"],
+  "description": "SlashNote developer companion — quick capture, checklists, standups via sticky notes",
   "owner": {
     "name": "SlashNote",
     "email": "hello@slashnote.app"
@@ -12,12 +9,21 @@
   "plugins": [
     {
       "name": "slashnote",
-      "description": "SlashNote developer companion — quick capture, task loops, standups via sticky notes",
-      "version": "1.0.0",
+      "description": "SlashNote developer companion — quick capture, checklists, standups via sticky notes",
+      "version": "1.0.1",
       "author": {
         "name": "SlashNote"
       },
-      "source": "./"
+      "source": "./",
+      "homepage": "https://slashnote.app",
+      "category": "productivity",
+      "keywords": [
+        "notes",
+        "sticky-notes",
+        "checklist",
+        "standup",
+        "capture"
+      ]
     }
   ]
 }

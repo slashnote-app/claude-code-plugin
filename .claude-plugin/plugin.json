@@ -1,8 +1,10 @@
 {
   "name": "slashnote",
-  "description": "SlashNote developer companion — quick capture, task loops, standups via sticky notes",
+  "description": "SlashNote developer companion — quick capture, checklists, standups via sticky notes",
   "author": {
     "name": "SlashNote"
   },
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "version": "1.0.1",
+  "privacyPolicyUrl": "https://slashnote.app/privacy/"
 }

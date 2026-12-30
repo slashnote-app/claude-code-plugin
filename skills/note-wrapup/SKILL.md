@@ -41,10 +41,9 @@ echo "LOG:" && git log --oneline -10 2>/dev/null && echo "---DIFF---" && git dif
 
 **SlashNote data** (always collected):
 1. `mcp__slashnote__list_notes` — overview of all notes
-2. Read note-loop note if exists → task progress
-3. Read loop state file if exists → blocked/remaining tasks
-4. Read recent decision notes (green) → decisions made this session
-5. Read recent bug notes (pink) → known issues
+2. Read relevant checklist notes for task progress
+3. Read recent decision notes (green) → decisions made this session
+4. Read recent bug notes (pink) → known issues
 
 **Conversation context** (always available):
 - Tasks discussed and completed
@@ -61,7 +60,6 @@ echo "LOG:" && git log --oneline -10 2>/dev/null && echo "---DIFF---" && git dif
 
 ## Done
 - <completed work — from git commits + note checkboxes>
-- <loop progress if applicable: "/note-loop: N/M tasks">
 
 ## Decisions
 - <decisions made this session — from /note-decide notes>
@@ -93,7 +91,7 @@ echo "LOG:" && git log --oneline -10 2>/dev/null && echo "---DIFF---" && git dif
 
 ## Open
 - <in-progress items from notes>
-- <unchecked note-loop items>
+- <unchecked items from notes>
 
 ## Next
 - <specific next steps based on remaining work>
@@ -111,7 +109,6 @@ echo "LOG:" && git log --oneline -10 2>/dev/null && echo "---DIFF---" && git dif
 ### "Done" — What was accomplished
 - Group related commits (same pattern as /note-standup)
 - Include completed checkbox items from notes
-- Include loop progress: "/note-loop: 9/12 tasks completed"
 - This is a record — only things actually done
 
 ### "Decisions" — Choices made this session
@@ -130,7 +127,6 @@ echo "LOG:" && git log --oneline -10 2>/dev/null && echo "---DIFF---" && git dif
 - Uncommitted/unstaged file changes
 - In-progress checkbox items
 - Open bugs (pink notes from this session)
-- Blocked loop tasks (from state file)
 
 ### "Risks" — Watch out for
 - Uncommitted changes that could be lost
@@ -164,7 +160,6 @@ Cross-reference data sources for richer summary:
 | `git diff` ↔ Open tasks | Modified files show WIP areas |
 | Decision notes ↔ Commits | Decisions that were already implemented |
 | Bug notes ↔ Open items | Known issues that block next steps |
-| Loop state ↔ /note-loop note | Accurate progress tracking |
 | Staged vs unstaged | What's ready to commit vs still WIP |
 
 ## Rules
@@ -179,4 +174,3 @@ Cross-reference data sources for richer summary:
 - Don't repeat info across sections
 - Date: "Feb 19, 2026"
 - If user provides extra context → add as first item in relevant section
-- If loop was active → include progress in "Done"

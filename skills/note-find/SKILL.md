@@ -58,7 +58,6 @@ Search existing SlashNote notes and surface relevant ones.
 /note-find --type note-snippet    # Purple notes (code)
 /note-find --type note-meeting    # Blue notes with meeting patterns
 /note-find --type note-decide     # Green notes with decision patterns
-/note-find --type note-loop       # Green notes with "/note-loop" heading
 /note-find --type note-context    # Blue notes with "Context" heading
 ```
 
@@ -73,7 +72,6 @@ Search existing SlashNote notes and surface relevant ones.
 | `note-snippet` | purple | has code blocks |
 | `note-meeting` | blue | has "Key Points" or "Action Items" |
 | `note-decide` | green | has "Decision:" or "Over:" |
-| `note-loop` | green | has "/note-loop" heading |
 | `note-context` | blue | has "Context" heading |
 
 3. Display matching notes as summary table
@@ -113,7 +111,7 @@ Display results as a compact summary:
 ```
 Found N notes:
 
-1. 📌 [green] /note-loop — 3/5 tasks done
+1. 📌 [peach] Release checklist — 3/5 tasks done
 2. [pink] Bug: Login crash — Feb 18
 3. [blue] Sprint Planning — 2 action items
 4. [purple] JWT validation — 15 lines Swift
@@ -132,7 +130,6 @@ Showing #1. Say "show 2" to open another.
 | Code (purple) | `<title> — N lines <language>` |
 | Meeting (blue) | `<title> — N action items` |
 | Decision (green) | `<title> — <decision one-liner>` |
-| /note-loop (green) | `<title> — N/M tasks done` |
 | Context (blue) | `<title> — <date>` |
 | Other | `<title> — <first 8 words>...` |
 

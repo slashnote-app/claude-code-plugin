@@ -2,7 +2,7 @@
 
 > Your coding companion: capture ideas, track tasks, run standups — all from the terminal.
 
-SlashNote plugin adds 11 slash commands and 4 automatic hooks to Claude Code, turning [SlashNote](https://slashnote.app) sticky notes into your developer dashboard.
+SlashNote plugin adds 10 slash commands and 2 automatic hooks to Claude Code, turning [SlashNote](https://slashnote.app) sticky notes into your developer dashboard.
 
 ```
 You: /note fix the auth token refresh before release
@@ -10,6 +10,16 @@ You: /note fix the auth token refresh before release
 ```
 
 ## Quick Install
+
+**Compatibility.** This release uses the legacy localhost HTTP bridge. If SlashNote directs you to connect a local agent with its signed CLI, use the instructions in the app. This plugin release requires a version with the HTTP bridge enabled.
+
+In Claude Code 2.1.275 or later, run the following command.
+
+```
+/plugin install slashnote --marketplace slashnote-app/claude-code-plugin
+```
+
+To install from a shell, use the commands below.
 
 ```bash
 # Step 1: Install the plugin (includes MCP server)
@@ -44,7 +54,6 @@ Then add `"slashnote@local": true` to `~/.claude/settings.json` under `enabledPl
 | `/note-meeting <notes>` | Capture | blue | Meeting notes with decisions + action items |
 | `/note-snippet <code>` | Capture | purple | Code snippet with language detection |
 | `/note-decide <desc>` | Capture | green | Architectural decision record (Y-statement ADR) |
-| `/note-loop <tasks>` | Workflow | green | Task execution loop — run, schedule, pause, stop |
 | `/note-find <query>` | Workflow | — | Search across all notes with ranking |
 | `/note-standup` | Reporting | green | Daily standup from git + notes + PRs |
 | `/note-wrapup` | Reporting | green | Session summary with handoff notes |
@@ -189,48 +198,6 @@ Creates a **green** note. Checks for duplicate decisions before creating.
 
 ### Workflow
 
-#### `/note-loop`
-
-Task execution loop — run, schedule, pause, skip, stop, and manage automated task loops.
-
-**Start a loop with new tasks:**
-```
-/note-loop fix login bug, add rate limiting, write API tests
-```
-
-Creates a green pinned note with checkboxes, starts sequential execution immediately.
-
-**Loop from existing note:**
-```
-/note-loop <note-uuid>
-```
-
-**Schedule for later (new Terminal session):**
-```
-/note-loop <note-uuid> --new-session 2h
-```
-
-**Resume a paused loop:**
-```
-/note-loop
-```
-
-**Control the loop:**
-
-| Command | Effect |
-|---------|--------|
-| `/note-loop pause` | Immediate pause — resume later with `/note-loop` |
-| `/note-loop pause after` | Graceful pause — finish current task, then stop |
-| `/note-loop skip <reason>` | Skip current task with reason, move to next |
-| `/note-loop stop <reason>` | Stop loop entirely, cancel remaining tasks |
-| `/note-loop list` | List all active/scheduled loops |
-| `/note-loop cancel <uuid>` | Cancel a scheduled loop |
-
-Safety: `max_iterations = max(30, tasks × 3)`. Blocked tasks tracked with reasons.
-Progress report on every pause/stop: `✓ Done · ⊘ Blocked · → Current (N% complete)`
-
----
-
 #### `/note-find <query>`
 
 Search across all notes with relevance ranking.
@@ -340,7 +307,6 @@ Implementing JWT validation in auth middleware
 ## State
 - Branch: adding JWT authentication
 - 2 staged, 1 modified, 0 untracked
-- /note-loop: 5/8 tasks done
 
 ## Open Questions
 - Should refresh tokens use separate storage?
@@ -355,13 +321,11 @@ Continue editing `src/auth.swift:80` — add token expiry check, then run tests
 
 ## Hooks
 
-The plugin includes 4 automatic hooks that run without manual invocation:
+Two hooks run automatically.
 
 | Hook | Trigger | What it does |
 |------|---------|--------------|
-| **SessionStart** | New Claude Code session | Injects git context + checks for pending tasks |
-| **Stop** | Session end | Continues task loop if tasks remain |
-| **TaskCompleted** | Any task completion | Auto-checks matching checkbox in note-loop note |
+| **SessionStart** | New Claude Code session | Shows the project, branch and available note count |
 | **PreCompact** | Before context compression | Saves session snapshot to a blue note |
 
 Hooks communicate with SlashNote via its HTTP bridge (localhost:51423) and require no configuration.
@@ -382,71 +346,9 @@ Hooks communicate with SlashNote via its HTTP bridge (localhost:51423) and requi
 
 The plugin works out of the box. All configuration is optional.
 
-**Task loop state** is stored in `.claude/slashnote-loop.local.md` (auto-created, safe to delete to reset).
-
 **Hook timeouts:**
 - SessionStart: 5 seconds
-- All others: 10 seconds
-
-**Max loop iterations:** 30 (safety limit to prevent runaway loops).
-
-## Task Loop Guide
-
-The `/note-loop` command turns Claude Code into an autonomous task executor with SlashNote as the visual dashboard.
-
-### How it works
-
-```
-┌─────────────────────────────────────────────┐
-│  /note-loop task1, task2, task3             │
-│                                             │
-│  1. Creates note-loop note with checkboxes   │
-│  2. Creates Claude Code tasks               │
-│  3. Starts executing task1                  │
-│                                             │
-│  ┌──── Loop ────────────────────────────┐   │
-│  │  Execute current task                │   │
-│  │  ↓                                   │   │
-│  │  Task complete → checkbox ✅          │   │
-│  │  ↓                                   │   │
-│  │  Stop hook fires → finds next task   │   │
-│  │  ↓                                   │   │
-│  │  Block exit → execute next task      │   │
-│  │  ↓                                   │   │
-│  │  Repeat until all done               │   │
-│  └──────────────────────────────────────┘   │
-│                                             │
-│  All done → exit normally                   │
-└─────────────────────────────────────────────┘
-```
-
-### Step by step
-
-1. **Start the loop:**
-   ```
-   /note-loop fix auth bug, add rate limiting, write tests
-   ```
-
-2. **Watch progress** on the sticky note — checkboxes update in real time.
-
-3. **Pause if needed:**
-   - `/note-loop pause` — pause and resume later
-   - `/note-loop skip` — skip a stuck task
-   - `/note-loop stop` — cancel everything
-
-4. **Resume a paused loop:**
-   ```
-   /note-loop
-   ```
-
-5. **Loop ends** when all tasks are complete or stopped.
-
-### Tips
-
-- Keep tasks small and specific — "fix auth bug in login.swift" > "fix auth"
-- Each task gets max 3 attempts before being marked as blocked
-- Use `/note-loop skip` to move past a stuck task
-- The checkboxes on the sticky note update in real-time as tasks complete
+- PreCompact: 10 seconds
 
 ## Manual Installation
 
@@ -464,7 +366,6 @@ If you prefer not to use the GitHub marketplace:
    │   ├── note-context/SKILL.md
    │   ├── note-decide/SKILL.md
    │   ├── note-find/SKILL.md
-   │   ├── note-loop/SKILL.md
    │   ├── note-meeting/SKILL.md
    │   ├── note-snippet/SKILL.md
    │   ├── note-standup/SKILL.md
@@ -474,8 +375,6 @@ If you prefer not to use the GitHub marketplace:
    ├── hooks/
    │   ├── hooks.json
    │   ├── session-start.sh
-   │   ├── stop-loop.sh
-   │   ├── task-completed.sh
    │   └── pre-compact.sh
    └── scripts/
        └── git-context.sh    # Git utilities for hooks
@@ -514,11 +413,6 @@ Then remove `"slashnote@local": true` from `~/.claude/settings.json`.
 **"MCP server not found" error:**
 - Check SlashNote is running and MCP enabled: `curl -s http://localhost:51423/health`
 - The plugin registers the MCP server automatically via `.mcp.json`. If needed, add manually: `claude mcp add --transport http slashnote http://localhost:51423/mcp`
-
-**Task loop doesn't continue:**
-- Check `.claude/slashnote-loop.local.md` exists and contains valid JSON
-- Resume with `/note-loop`
-- Reset loop state: delete `.claude/slashnote-loop.local.md` and start fresh
 
 **Hooks not firing:**
 - Ensure the plugin is enabled in `~/.claude/settings.json`
